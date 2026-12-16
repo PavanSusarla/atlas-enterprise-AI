@@ -23,6 +23,7 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.11"
+  AWS_REGION: "us-east-1"
   DOCKER_IMAGE_NAME: atlas-enterprise-ai
   CONTAINER_NAME: atlas-enterprise-ai
   DEPLOY_ENV_FILE: /opt/atlas/.env
@@ -106,7 +107,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          aws-region: ${{ env.AWS_REGION }}
 
       # -----------------------------------------------------
       # ECR LOGIN
@@ -232,7 +233,7 @@ jobs:
 
       - name: Login to Amazon ECR
         env:
-          AWS_REGION: ${{ vars.AWS_REGION }}
+          AWS_REGION: ${{ env.AWS_REGION }}
           ECR_REGISTRY: ${{ needs.build-and-push-ecr-image.outputs.image }}
 
         run: |
