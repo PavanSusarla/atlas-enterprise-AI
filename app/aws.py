@@ -16,3 +16,5 @@ def client(service):
         if s.aws_session_token:
             options['aws_session_token'] = s.aws_session_token
     return boto3.client(service, **options)
+
+
